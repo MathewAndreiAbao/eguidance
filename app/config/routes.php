@@ -43,4 +43,15 @@ defined('PREVENT_DIRECT_ACCESS') OR exit('No direct script access allowed');
 |
 */
 
-$router->get('/', 'Welcome::index');
+$router->get('/', 'AuthController::login');
+
+// Auth routes
+$router->match('/auth/register', 'AuthController::register', ['GET', 'POST']);
+$router->match('/auth/login', 'AuthController::login', ['GET', 'POST']);
+$router->match('/auth/verify_otp', 'AuthController::verify_otp', ['POST']);
+$router->get('/auth/dashboard', 'AuthController::dashboard');
+$router->get('/auth/logout', 'AuthController::logout');
+
+// API routes for React frontend
+$router->match('/api/login', 'OtpController::login', ['POST']);
+$router->match('/api/verify_otp', 'OtpController::verify_otp', ['POST']);
